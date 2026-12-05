@@ -1,6 +1,7 @@
 import csv
 
 from django.core.management.base import BaseCommand
+
 from phones.models import Phone
 
 
@@ -9,19 +10,18 @@ class Command(BaseCommand):
         pass
 
     def handle(self, *args, **options):
-        with open('phones.csv', 'r') as file:
+        with open('phones.csv', 'r', encoding='utf-8') as file:
             phones = list(csv.DictReader(file, delimiter=';'))
 
-        for phone in phones:
+        for item in phones:
             Phone.objects.update_or_create(
-                id=phone['id'],
+                id=item['id'],
                 defaults={
-                    'name': phone['name'],
-                    'price': phone['price'],
-                    'image': phone['image'],
-                    'release_date': phone['release_date'],
-                    'lte_exists': phone['lte_exists'].lower() == 'true',
-                    'slug': slugify(phone['name'], allow_unicode=True),
+                    'name': item['name'],
+                    'price': item['price'],
+                    'image': item['image'],
+                    'release_date': item['release_date'],
+                    'lte_exists': item['lte_exists'].lower() == 'true',
                 },
             )
 
