@@ -13,5 +13,16 @@ class Command(BaseCommand):
             phones = list(csv.DictReader(file, delimiter=';'))
 
         for phone in phones:
-            # TODO: Добавьте сохранение модели
-            pass
+            Phone.objects.update_or_create(
+                id=phone['id'],
+                defaults={
+                    'name': phone['name'],
+                    'price': phone['price'],
+                    'image': phone['image'],
+                    'release_date': phone['release_date'],
+                    'lte_exists': phone['lte_exists'].lower() == 'true',
+                    'slug': slugify(phone['name'], allow_unicode=True),
+                },
+            )
+
+        self.stdout.write(self.style.SUCCESS(f'Импортировано записей: {len(phones)}'))
