@@ -1,10 +1,29 @@
 from rest_framework import serializers
 
+from .models import Sensor, Measurement
 
-# TODO: опишите сериализатор датчика (ModelSerializer) для вывода id, name, description.
 
-# TODO: опишите сериализатор измерения (ModelSerializer) для вывода temperature, created_at.
+class MeasurementSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Measurement
+        fields = ['temperature', 'created_at']
 
-# TODO: опишите детальный сериализатор датчика (ModelSerializer):
-# - поля: id, name, description, measurements;
-# - measurements — вложенный сериализатор MeasurementSerializer(read_only=True, many=True).
+
+class SensorSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Sensor
+        fields = ['id', 'name', 'description']
+
+
+class SensorDetailSerializer(serializers.ModelSerializer):
+    measurements = MeasurementSerializer(read_only=True, many=True)
+
+    class Meta:
+        model = Sensor
+        fields = ['id', 'name', 'description', 'measurements']
+
+
+class MeasurementSerializerFull(serializers.ModelSerializer):
+    class Meta:
+        model = Measurement
+        fields = ['sensor', 'temperature', 'image']
