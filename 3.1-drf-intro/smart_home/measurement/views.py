@@ -1,3 +1,20 @@
-# TODO: опишите необходимые обработчики, рекомендуется использовать generics APIView классы:
-# TODO: ListAPIView — для вывода списка датчиков (GET /sensors/)
-# TODO: RetrieveAPIView — для детальной информации по датчику (GET /sensors/<id>/)
+from rest_framework import generics
+
+from .models import Sensor, Measurement
+from .serializers import (SensorSerializer, SensorDetailSerializer,
+                          MeasurementSerializerFull)
+
+
+class SensorListView(generics.ListCreateAPIView):
+    queryset = Sensor.objects.all()
+    serializer_class = SensorSerializer
+
+
+class SensorDetailView(generics.RetrieveUpdateAPIView):
+    queryset = Sensor.objects.all()
+    serializer_class = SensorDetailSerializer
+
+
+class MeasurementCreateView(generics.CreateAPIView):
+    queryset = Measurement.objects.all()
+    serializer_class = MeasurementSerializerFull
