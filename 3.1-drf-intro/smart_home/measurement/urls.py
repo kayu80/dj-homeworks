@@ -1,7 +1,9 @@
 from django.urls import path
 
+from . import views
+
 urlpatterns = [
-    # TODO: зарегистрируйте маршруты:
-    # - GET /sensors/ — список датчиков (SensorListView);
-    # - GET /sensors/<pk>/ — информация по датчику (SensorDetailView).
+    path('sensors/', views.SensorListView.as_view()),
+    path('sensors/<int:pk>/', views.SensorDetailView.as_view()),
+    path('measurements/', views.MeasurementCreateView.as_view()),
 ]
