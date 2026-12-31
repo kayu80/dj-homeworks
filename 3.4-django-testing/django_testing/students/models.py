@@ -18,7 +18,7 @@ class Course(models.Model):
         Student,
         blank=True,
     )
-def clean(self):
+    def clean(self):
         max_students = getattr(settings, 'MAX_STUDENTS_PER_COURSE', 20)
         if self.students.count() > max_students:
             raise ValidationError(
