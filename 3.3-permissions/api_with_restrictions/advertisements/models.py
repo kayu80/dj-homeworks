@@ -3,14 +3,13 @@ from django.db import models
 
 
 class AdvertisementStatusChoices(models.TextChoices):
-    """Статусы объявления."""
 
     OPEN = "OPEN", "Открыто"
     CLOSED = "CLOSED", "Закрыто"
+    DRAFT = "DRAFT", "Черновик"
 
 
 class Advertisement(models.Model):
-    """Объявление."""
 
     title = models.TextField()
     description = models.TextField(default='')
@@ -22,9 +21,37 @@ class Advertisement(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
     )
-    created_at = models.DateTimeField(
-        auto_now_add=True
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.title
+
+
+class Favorite(models.Model):
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='favourites',
     )
-    updated_at = models.DateTimeField(
-        auto_now=True
+    advertisement = models.ForeignKey(
+        Advertisement,
+        on_delete=models.CASCADE,
+        related_name='favourites',
     )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=('user', 'advertisement'),
+                name='unique_favourite',
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.user} → {self.advertisement}'
+
